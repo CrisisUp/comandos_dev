@@ -60,8 +60,8 @@ CMD ["node", "dist/index.js"]
 ```dockerfile
 # ✅ Bom - Usuário não-root para segurança
 FROM node:20-slim
-RUN addgroup -g 1001 -S nodejs && \
-    adduser -S nodejs -u 1001
+RUN groupadd --system --gid 1001 nodejs && \
+    useradd --system --uid 1001 -g nodejs nodejs
 USER nodejs
 WORKDIR /app
 COPY --chown=nodejs:nodejs . .
@@ -174,7 +174,7 @@ ENV DB_PASSWORD=$DB_PASSWORD
 ```dockerfile
 # ✅ Bom
 FROM node:20-slim
-RUN adduser -D appuser
+RUN useradd --system appuser
 USER appuser
 WORKDIR /app
 COPY --chown=appuser:appuser . .

@@ -50,6 +50,7 @@ aws ec2 create-tags --resources i-xxx --tags Key=Env,Value=prod Key=Cost,Value=t
 ```
 
 ### 2. Convenção de tags
+
 - `Env` (dev/stage/prod)
 - `Team` / `Owner`
 - `CostCenter`
@@ -65,7 +66,7 @@ aws ec2 create-tags --resources i-xxx --tags Key=Env,Value=prod Key=Cost,Value=t
 
 ```bash
 # Alertas de custo
-aws budgets create-budget --budget '{"BudgetLimit":{"Amount":100,"Unit":"USD"},"BudgetName":"mensal","BudgetType":"COST"}'
+aws budgets create-budget --budget '{"BudgetLimit":{"Amount":100,"Unit":"USD"},"BudgetName":"mensal","BudgetType":"COST","TimeUnit":"MONTHLY"}'
 ```
 
 ## 📦 IaC e Infraestrutura

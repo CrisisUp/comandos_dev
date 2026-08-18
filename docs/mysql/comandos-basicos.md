@@ -213,8 +213,8 @@ ALTER TABLE usuarios ADD UNIQUE INDEX idx_email (email);
 ALTER TABLE usuarios DROP INDEX idx_nome;
 
 -- Adicionar chave estrangeira
-ALTER TABLE pedidos 
-ADD CONSTRAINT fk_usuario 
+ALTER TABLE pedidos
+ADD CONSTRAINT fk_usuario
 FOREIGN KEY (usuario_id) REFERENCES usuarios(id);
 ```
 
@@ -289,9 +289,9 @@ SELECT * FROM usuarios WHERE telefone IS NULL;
 SELECT * FROM usuarios WHERE email IS NOT NULL;
 
 -- Combinações (AND, OR, NOT)
-SELECT * FROM usuarios 
-WHERE idade > 18 
-  AND cidade = 'São Paulo' 
+SELECT * FROM usuarios
+WHERE idade > 18
+  AND cidade = 'São Paulo'
   AND NOT status = 'inativo';
 ```
 
@@ -315,19 +315,19 @@ SELECT * FROM usuarios ORDER BY telefone IS NULL, telefone;
 
 ```sql
 -- Agrupar por cidade
-SELECT cidade, COUNT(*) as total 
-FROM usuarios 
+SELECT cidade, COUNT(*) as total
+FROM usuarios
 GROUP BY cidade;
 
 -- Agrupar com HAVING (filtro após agrupamento)
-SELECT cidade, COUNT(*) as total 
-FROM usuarios 
-GROUP BY cidade 
+SELECT cidade, COUNT(*) as total
+FROM usuarios
+GROUP BY cidade
 HAVING total > 5;
 
 -- Agrupar por múltiplas colunas
-SELECT cidade, status, COUNT(*) 
-FROM usuarios 
+SELECT cidade, status, COUNT(*)
+FROM usuarios
 GROUP BY cidade, status;
 ```
 
@@ -361,7 +361,7 @@ SELECT AVG(CASE WHEN ativo = 1 THEN salario END) FROM funcionarios;
 INSERT INTO usuarios VALUES (1, 'João Silva', 'joao@email.com', 25, NOW());
 
 -- Inserir com colunas específicas
-INSERT INTO usuarios (nome, email, idade) 
+INSERT INTO usuarios (nome, email, idade)
 VALUES ('Maria Santos', 'maria@email.com', 30);
 
 -- Inserir múltiplos registros
@@ -372,9 +372,9 @@ INSERT INTO usuarios (nome, email, idade) VALUES
 
 -- Inserir com ON DUPLICATE KEY UPDATE
 -- (VALUES() na cláusula é deprecado no MySQL 8.0.20+; use ALIAS)
-INSERT INTO usuarios (id, nome, email) 
+INSERT INTO usuarios (id, nome, email)
 VALUES (1, 'João Souza', 'joao@email.com') AS novo
-ON DUPLICATE KEY UPDATE 
+ON DUPLICATE KEY UPDATE
     nome = novo.nome,
     email = novo.email;
 
@@ -391,7 +391,7 @@ SELECT nome, email, idade FROM usuarios WHERE ativo = 1;
 
 -- Inserir com JOIN
 INSERT INTO relatorio (nome, total_pedidos)
-SELECT u.nome, COUNT(p.id) 
+SELECT u.nome, COUNT(p.id)
 FROM usuarios u
 LEFT JOIN pedidos p ON u.id = p.usuario_id
 GROUP BY u.id;
@@ -406,8 +406,8 @@ GROUP BY u.id;
 UPDATE usuarios SET idade = 26 WHERE nome = 'João Silva';
 
 -- Atualizar múltiplas colunas
-UPDATE usuarios 
-SET nome = 'João Souza', email = 'joao.souza@email.com' 
+UPDATE usuarios
+SET nome = 'João Souza', email = 'joao.souza@email.com'
 WHERE id = 1;
 
 -- Atualizar todos os registros (CUIDADO!)
@@ -423,14 +423,14 @@ SET u.total_gasto = u.total_gasto + p.valor
 WHERE p.status = 'confirmado';
 
 -- Atualizar com ORDER BY e LIMIT
-UPDATE usuarios SET status = 'inativo' 
-WHERE ultimo_acesso < '2023-01-01' 
-ORDER BY id DESC 
+UPDATE usuarios SET status = 'inativo'
+WHERE ultimo_acesso < '2023-01-01'
+ORDER BY id DESC
 LIMIT 10;
 
 -- Atualizar múltiplos registros com CASE
-UPDATE produtos 
-SET preco = CASE 
+UPDATE produtos
+SET preco = CASE
     WHEN categoria = 'eletronicos' THEN preco * 1.10
     WHEN categoria = 'livros' THEN preco * 1.05
     ELSE preco * 1.02
@@ -527,11 +527,11 @@ LEFT JOIN funcionarios g ON f.gerente_id = g.id;
 
 ```sql
 -- Subconsulta no WHERE
-SELECT * FROM usuarios 
+SELECT * FROM usuarios
 WHERE idade > (SELECT AVG(idade) FROM usuarios);
 
 -- Subconsulta com IN
-SELECT * FROM usuarios 
+SELECT * FROM usuarios
 WHERE id IN (SELECT usuario_id FROM pedidos WHERE valor > 100);
 
 -- Subconsulta com EXISTS
@@ -539,14 +539,14 @@ SELECT * FROM usuarios u
 WHERE EXISTS (SELECT 1 FROM pedidos p WHERE p.usuario_id = u.id);
 
 -- Subconsulta no SELECT
-SELECT nome, 
+SELECT nome,
        (SELECT COUNT(*) FROM pedidos WHERE usuario_id = u.id) AS total_pedidos
 FROM usuarios u;
 
 -- Subconsulta no FROM
-SELECT AVG(total) 
-FROM (SELECT usuario_id, COUNT(*) AS total 
-      FROM pedidos 
+SELECT AVG(total)
+FROM (SELECT usuario_id, COUNT(*) AS total
+      FROM pedidos
       GROUP BY usuario_id) AS sub;
 ```
 
@@ -631,7 +631,7 @@ SELECT * FROM produtos ORDER BY RAND() LIMIT 1;
 ```sql
 -- CASE
 SELECT nome,
-       CASE 
+       CASE
            WHEN idade < 18 THEN 'Menor'
            WHEN idade >= 18 AND idade < 60 THEN 'Adulto'
            ELSE 'Idoso'

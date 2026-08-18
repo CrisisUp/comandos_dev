@@ -197,7 +197,7 @@ FULL OUTER JOIN pedidos p ON u.id = p.usuario_id;
 -- Descrever/saída
 \pset pager off
 \o saida.txt        -- redireciona saída
-\o --              -- volta ao terminal
+\o                  -- volta ao terminal
 
 -- Arquivar e sair
 \q

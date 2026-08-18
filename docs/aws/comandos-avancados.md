@@ -75,7 +75,7 @@ aws ec2 create-route --route-table-id rtb-xxx --destination-cidr-block 0.0.0.0/0
 # Segurança
 aws ec2 describe-security-groups
 aws ec2 authorize-security-group-egress ...
-aws ec2 describe-nacl
+aws ec2 describe-network-acls
 ```
 
 ## 🔍 Queries e Filtros
@@ -88,7 +88,7 @@ aws ec2 describe-instances --query 'Reservations[].Instances[].InstanceId'
 
 # Filtros
 aws ec2 describe-instances --filters "Name=instance-state-name,Values=running"
-aws s3 ls --filter
+aws s3 ls s3://bucket/prefix
 
 # Paginação (+ controlar output)
 aws ec2 describe-instances --max-items 10 --next-token ...
@@ -124,7 +124,7 @@ aws lambda update-function-code \
   --zip-file fileb://function.zip
 
 # Listar/descrição
-aws lambda list-functions --max-items 0
+aws lambda list-functions --max-items 50
 aws lambda get-function --function-name minha-func
 
 # Invocar assíncrono
@@ -185,7 +185,7 @@ aws iam create-role --role-name app-role --assume-role-policy-document file://as
 aws iam put-role-policy --role-name app-role --policy-name p --policy-document file://p.json
 
 # Simulate
-aws iam simulate --action elastic-beanstalk:CreateApplication
+aws iam simulate-principal-policy --policy-source-arn arn:aws:iam::123456789012:user/app --action elastic-beanstalk:CreateApplication
 ```
 
 ## ⚠️ Segurança é Multi-Factor

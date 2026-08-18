@@ -94,7 +94,7 @@ GOOS=darwin GOARCH=arm64 go build -o app-mac .
 go install .
 ```
 
-* `Ver código compilado / vetores`
+* `Análise estática e metadados do binário`
 
 ```bash
 # Análise estática
@@ -102,6 +102,9 @@ go vet ./...
 
 # Ver dependências no binário
 go version -m binario
+
+# Ver assembly do binário
+go tool objdump binario
 ```
 
 ## 📦 Gerenciamento de Dependências
@@ -236,8 +239,9 @@ go vet ./...
 go doc fmt.Println
 go doc time.Time
 
-# Servir docs no navegador (porta padrão :6060; -http é flag booleana)
-go doc -http
+# Servir docs no navegador (porta padrão :6060)
+go install golang.org/x/tools/cmd/godoc@latest
+godoc -http=:6060
 # acesse http://localhost:6060
 
 # Ver docs de um pacote externo

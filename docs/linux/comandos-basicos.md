@@ -511,10 +511,9 @@ alias psg="ps aux | grep -v grep | grep -i"
 alias top-mem="ps aux --sort=-%mem | head -10"
 alias top-cpu="ps aux --sort=-%cpu | head -10"
 
-# Segurança
-alias chmod="chmod --preserve-root"
-alias chown="chown --preserve-root"
-alias rm="rm -i"
+# Segurança (GNU coreutils)
+# --preserve-root só existe no Linux; no macOS (BSD) não usar
+alias rm="rm -I"
 
 # Git
 alias gs="git status"

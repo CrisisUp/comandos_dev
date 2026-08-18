@@ -312,7 +312,7 @@ mysqlbinlog --start-datetime="2024-01-01 00:00:00" mysql-bin.000001 | mysql -u r
 -- Verificar e reparar tabelas
 CHECK TABLE usuarios;
 CHECK TABLE usuarios QUICK;
-REPAIR TABLE usuarios;
+REPAIR TABLE usuarios;   -- reparo real só em MyISAM; em InnoDB apenas reconstrói
 
 -- Ver motores de armazenamento
 SELECT ENGINE, COUNT(*) FROM information_schema.TABLES GROUP BY ENGINE;

@@ -107,7 +107,7 @@ git checkout --theirs arquivo.txt
 git add arquivo.txt
 ```
 
-> ⚠️ `--ours` / `--theirs` têm sentido **invertido durante um rebase** (ours = a branch que está sendo rebaseada). Confirme com `git status` antes de usar.
+> ⚠️ `--ours` / `--theirs` têm sentido **invertido durante um rebase** (theirs = a branch que está sendo rebaseada; ours = o upstream/alvo). Confirme com `git status` antes de usar.
 
 ---
 
