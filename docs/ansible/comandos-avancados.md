@@ -137,10 +137,15 @@ ansible all -i aws_ec2.yml -m ping
 
 ## 📦 AWX / Tower e Templates
 
+> AWX tem CLI própria (`awx`); os projetos/inventários/templates são gerenciados via REST ou essa CLI.
+
 ```bash
-# AWX: UI web + API
-# Templates de job, inventários, credenciais
-# Playbooks via git
+# Gestão via CLI do AWX (token primeiro)
+awx login --conf.host http://awx.example.com --conf.username admin
+
+# Criar um job template
+awx job_templates create --name "Deploy app" \
+  --inventory 1 --project 1 --playbook playbook.yml
 ```
 
 ## ⚡ Performance

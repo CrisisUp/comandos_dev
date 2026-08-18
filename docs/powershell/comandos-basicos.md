@@ -321,7 +321,7 @@ nslookup google.com
 
 # Download
 Invoke-WebRequest -Uri "https://site.com/arquivo.zip" -OutFile "arquivo.zip"
-curl -O "https://site.com/arquivo.zip"
+curl.exe -O "https://site.com/arquivo.zip"   # explicitamente o curl nativo
 wget "https://site.com/arquivo.zip"
 
 # Portas (PowerShell 7+)
@@ -339,7 +339,7 @@ Get-WmiObject -Class Win32_LogicalDisk
 Get-PSDrive -PSProvider FileSystem
 
 # Ver memória
-Get-WmiObject -Class Win32_OperatingSystem | 
+Get-WmiObject -Class Win32_OperatingSystem |
 Select-Object TotalVisibleMemorySize, FreePhysicalMemory
 
 # Ver sistema

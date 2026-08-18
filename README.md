@@ -4,19 +4,9 @@
 
 ## 📋 Índice
 
-- [Git](./docs/git/)
-- [Docker](./docs/docker/)
-- [Linux](./docs/linux/)
-- [MySQL](./docs/mysql/)
-- [PostgreSQL](./docs/postgresql/)
-- [PowerShell](./docs/powershell/)
-- [Rust](./docs/rust/)
-- [Go](./docs/go/)
-- [Python](./docs/python/)
-- [AWS](./docs/aws/)
-- [Kubernetes](./docs/kubernetes/)
-- [Ansible](./docs/ansible/)
-- [Terraform](./docs/terraform/)
+Ansible · AWS · Docker · Git · Go · Kubernetes · Linux · MySQL · PostgreSQL · PowerShell · Python · Rust · Terraform
+
+> Cada pasta contém `comandos-basicos.md`, `comandos-avancados.md` e `boas-praticas.md`.
 
 ## 🎯 Objetivo
 

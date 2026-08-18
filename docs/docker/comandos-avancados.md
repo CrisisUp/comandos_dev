@@ -50,7 +50,7 @@ ENTRYPOINT ["node", "server.js"]
 CMD ["--port", "3000"]
 
 # Suprimir sinais pode ser um problema - use dumb-init/tini
-RUN apk add --no-cache tini
+RUN apt-get update && apt-get install -y tini
 ENTRYPOINT ["/sbin/tini", "--", "node", "server.js"]
 ```
 
@@ -158,10 +158,9 @@ docker stats --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}"
 # Logs com filtro
 docker logs --since 10m -f app > /tmp/app.log
 docker logs --tail 50 --timestamps app
-docker logs --details app
 
 # Inspeção detalhada
-docker inspect --format '{{.Config.Image}}'
+docker inspect --format '{{.Config.Image}}' app
 docker inspect --format '{{json .State}}' app
 docker inspect --format '{{range .Mounts}}{{.Source}}{{end}}' app
 ```
@@ -261,7 +260,6 @@ docker run -u 1000:1000 nginx
 
 # Escanear imagens
 docker scout cves app:1.0
-docker scan app:1.0
 trivy image app:1.0
 ```
 

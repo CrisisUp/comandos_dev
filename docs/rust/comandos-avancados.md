@@ -28,9 +28,9 @@ cargo build --workspace
 cargo test --workspace
 cargo fmt --all
 
-# Usar --package para um membro
-cargo run -p apps/cli
-cargo build -p crates/parser
+# Usar --package para um membro (aceita o NOME do pacote)
+cargo run -p cli
+cargo build -p parser
 ```
 
 ### Features
